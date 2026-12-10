@@ -74,50 +74,72 @@ function MediterraneanOcean() {
   );
 }
 
-// Distant Mediterranean Coastline Cliffs (Amalfi/Capri style)
-function DistantCoastline() {
+// Distant Mediterranean Coastline Cliffs & Atmospheric Golden-Hour Sky
+const DistantCoastline = React.memo(function DistantCoastline() {
+  const skyTexture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0.0, '#133a47');   // Deep Mediterranean upper twilight
+    grad.addColorStop(0.45, '#2b6b72');  // Coastal cerulean
+    grad.addColorStop(0.75, '#f2c199');  // Warm golden-hour glow
+    grad.addColorStop(1.0, '#ffe6cc');   // Horizon mist
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Subtle glowing sun halo above horizon
+    const sunGrad = ctx.createRadialGradient(290, 385, 8, 290, 385, 140);
+    sunGrad.addColorStop(0, 'rgba(255, 245, 224, 0.95)');
+    sunGrad.addColorStop(0.25, 'rgba(255, 210, 148, 0.55)');
+    sunGrad.addColorStop(1, 'rgba(255, 210, 148, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, 512, 512);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+
+  useEffect(() => () => skyTexture.dispose(), [skyTexture]);
+
   return (
     <group position={[0, 0, -55]}>
       {/* Promontory Mountain on Left */}
       <mesh position={[-32, 2.8, 0]} rotation={[0, 0.4, 0]}>
         <coneGeometry args={[22, 16, 7]} />
-        <meshStandardMaterial
-          color="#1b4d47"
-          roughness={0.9}
-        />
+        <meshStandardMaterial color="#1b4d47" roughness={0.9} />
       </mesh>
       <mesh position={[-44, 4.2, -6]}>
         <coneGeometry args={[26, 20, 6]} />
-        <meshStandardMaterial
-          color="#133d37"
-          roughness={0.95}
-        />
+        <meshStandardMaterial color="#133d37" roughness={0.95} />
+      </mesh>
+
+      {/* Distant Island Silhouette across Horizon */}
+      <mesh position={[-8, 0.6, -24]} rotation={[0, 0.2, 0]}>
+        <coneGeometry args={[16, 5.5, 6]} />
+        <meshStandardMaterial color="#255452" roughness={0.92} />
       </mesh>
 
       {/* Distant Sea Stacks / Faraglioni on Right Horizon */}
       <mesh position={[28, 2.1, -12]}>
         <coneGeometry args={[7, 10, 5]} />
-        <meshStandardMaterial
-          color="#244d47"
-          roughness={0.9}
-        />
+        <meshStandardMaterial color="#244d47" roughness={0.9} />
       </mesh>
       <mesh position={[35, 1.4, -14]}>
         <coneGeometry args={[5, 8, 5]} />
-        <meshStandardMaterial
-          color="#1a403a"
-          roughness={0.9}
-        />
+        <meshStandardMaterial color="#1a403a" roughness={0.9} />
       </mesh>
 
-      {/* Golden Sunset Sky Backdrop */}
-      <mesh position={[0, 18, -40]}>
-        <planeGeometry args={[180, 70]} />
-        <meshBasicMaterial color="#ffe6cc" />
+      {/* Golden Sunset Atmospheric Sky Backdrop */}
+      <mesh position={[0, 18, -42]}>
+        <planeGeometry args={[220, 80]} />
+        <meshBasicMaterial map={skyTexture} fog={false} />
       </mesh>
     </group>
   );
-}
+});
 
 // Warm Travertine Stone Terrace with Classical Arches & Balustrade
 function MediterraneanArchitecture() {
@@ -318,6 +340,7 @@ function SceneController({ mouseRef, pageIndex, onBookClick }) {
 
   return (
     <>
+
       {/* Golden Hour Sunlight & Atmospheric Lights */}
       <ambientLight intensity={1.2} color="#FFF1E3" />
       
@@ -345,19 +368,6 @@ function SceneController({ mouseRef, pageIndex, onBookClick }) {
         distance={6}
       />
 
-      {/* Mediterranean Coastal Architecture */}
-      <MediterraneanArchitecture />
-
-      {/* Bougainvillea Blossom Clusters */}
-      <BougainvilleaVines />
-
-      {/* Expansive Open Mediterranean Ocean (NOT a pool) */}
-      <MediterraneanOcean />
-
-      {/* Distant Coastline Cliffs & Horizon */}
-      <DistantCoastline />
-
-      {/* Signature Floating 3D Proposal Book */}
       <ProposalBook
         mouseRef={mouseRef}
         pageIndex={pageIndex}
@@ -418,15 +428,26 @@ export default function MediterraneanScene({ pageIndex, onBookClick, isVisible =
   }, []);
 
   return (
-    <div className="w-full h-full relative cursor-grab active:cursor-grabbing select-none">
+    <div
+  className="w-full h-full relative overflow-hidden cursor-grab active:cursor-grabbing select-none"
+  style={{
+    backgroundImage: "url('/assets/mediterranean-hero.png')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center center',
+    backgroundRepeat: 'no-repeat',
+  }}
+>
       <SceneErrorBoundary>
         <Canvas
-          camera={{ position: [0, 0.4, 6.2], fov }}
-          frameloop={isVisible ? 'always' : 'never'}
-          dpr={[1, 1.75]}
-          shadows
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        >
+  camera={{ position: [0, 0.4, 6.2], fov }}
+  frameloop={isVisible ? 'always' : 'never'}
+  dpr={[1, 1.75]}
+  shadows
+  gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+  onCreated={({ gl }) => {
+    gl.setClearColor(0x000000, 0);
+  }}
+>
           <SceneController
             mouseRef={mouseRef}
             pageIndex={pageIndex}

@@ -1,14 +1,43 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import HeroSection from './sections/HeroSection';
-import ProblemSection from './sections/ProblemSection';
-import HowItWorks from './sections/HowItWorks';
-import ProductShowcase from './sections/ProductShowcase';
-import AudienceSection from './sections/AudienceSection';
-import BrandIntelligence from './sections/BrandIntelligence';
-import FinalCTA from './sections/FinalCTA';
 import Footer from './components/Footer';
 import DemoModal from './components/DemoModal';
+import HomePage from './pages/HomePage';
+import PlatformPage from './pages/public/PlatformPage';
+import SolutionsPage from './pages/public/SolutionsPage';
+import AboutPage from './pages/public/AboutPage';
+import ContactPage from './pages/public/ContactPage';
+import LegalPage from './pages/public/LegalPages';
+import CustomerProposalView from './pages/proposals/CustomerProposalView';
+import StudioPage from './pages/studio/StudioPage';
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function PublicLayout({ children, onOpenDemo }) {
+  return (
+    <div className="min-h-screen bg-brand-cream text-brand-forest font-sans selection:bg-brand-pink selection:text-white flex flex-col">
+      <Navbar onOpenDemo={onOpenDemo} />
+      <main className="flex-1">{children}</main>
+      <Footer onOpenDemo={onOpenDemo} />
+    </div>
+  );
+}
 
 export default function App() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
@@ -17,38 +46,114 @@ export default function App() {
   const handleCloseDemo = () => setDemoModalOpen(false);
 
   return (
-    <div className="min-h-screen bg-brand-cream text-brand-forest font-sans selection:bg-brand-pink selection:text-white flex flex-col">
-      {/* Editorial Sticky Navigation with EXACT Uploaded Logo */}
-      <Navbar onOpenDemo={handleOpenDemo} />
+    <BrowserRouter>
+      <ScrollManager />
+      <Routes>
+        {/* Public Marketing Website */}
+        <Route
+          path="/"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <HomePage onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/platform"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <PlatformPage onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/solutions"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <SolutionsPage initialTab="hotels" onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/solutions/hotels"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <SolutionsPage initialTab="hotels" onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/solutions/travel"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <SolutionsPage initialTab="travel" onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <AboutPage onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/contact"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <ContactPage />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/privacy"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <LegalPage type="privacy" />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/terms"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <LegalPage type="terms" />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/cookies"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <LegalPage type="cookies" />
+            </PublicLayout>
+          }
+        />
 
-      <main className="flex-1">
-        {/* SECTION 01 — HERO (Real-Time 3D Mediterranean Scene & Floating Proposal Book) */}
-        <HeroSection onOpenDemo={handleOpenDemo} />
+        {/* Interactive Product Demonstrations (Demo A & Demo B) */}
+        <Route path="/demos/hotel" element={<CustomerProposalView forcedSlug="demo-hotel" />} />
+        <Route path="/demos/travel" element={<CustomerProposalView forcedSlug="demo-travel" />} />
 
-        {/* SECTION 02 — THE PROBLEM (Paper to 3D Spatial Dossier Unbundling) */}
-        <ProblemSection />
+        {/* Shareable Customer-Facing Proposal Prototype */}
+        <Route path="/p/:slug" element={<CustomerProposalView />} />
 
-        {/* SECTION 03 — HOW SALESMUSE WORKS (01 Bring Your World -> 04 Turn Interest into Action) */}
-        <HowItWorks />
+        {/* SalesMuse Studio Workspace */}
+        <Route path="/studio/*" element={<StudioPage />} />
 
-        {/* SECTION 04 — PRODUCT SHOWCASE (4 Core Interactive Capabilities) */}
-        <ProductShowcase onOpenDemo={handleOpenDemo} />
+        {/* Fallback route */}
+        <Route
+          path="*"
+          element={
+            <PublicLayout onOpenDemo={handleOpenDemo}>
+              <HomePage onOpenDemo={handleOpenDemo} />
+            </PublicLayout>
+          }
+        />
+      </Routes>
 
-        {/* SECTION 05 — TWO WORLDS OF LUXURY (Hotels & Resorts vs Travel Brands) */}
-        <AudienceSection onOpenDemo={handleOpenDemo} />
-
-        {/* SECTION 06 — BRAND INTELLIGENCE (Dynamic Style & Identity Morphing) */}
-        <BrandIntelligence onOpenDemo={handleOpenDemo} />
-
-        {/* SECTION 07 — FINAL CTA (Mediterranean Ocean Sunset & Demo Trigger) */}
-        <FinalCTA onOpenDemo={handleOpenDemo} />
-      </main>
-
-      {/* SECTION 08 — EDITORIAL FOOTER (With Exact Logo and Full Links) */}
-      <Footer onOpenDemo={handleOpenDemo} />
-
-      {/* Interactive Demonstration Booking Modal */}
+      {/* Global Interactive Consultation Modal */}
       <DemoModal isOpen={demoModalOpen} onClose={handleCloseDemo} />
-    </div>
+    </BrowserRouter>
   );
 }

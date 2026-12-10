@@ -150,16 +150,17 @@ export default function ProposalBook({ mouseRef, onBookClick, pageIndex = 0 }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const isSmallMobile = windowWidth < 480;
   const isMobile = windowWidth < 768;
   const isTablet = windowWidth >= 768 && windowWidth < 1024;
 
   const bookBasePos = useMemo(() => {
-    if (isMobile) return [0.26, -1.32, 0.2];
+    if (isMobile) return [0.24, -1.32, 0.2];
     if (isTablet) return [0.26, -1.18, 0.2];
     return [1.98, 0.05, 0.2];
   }, [isMobile, isTablet]);
 
-  const bookScale = isMobile ? 0.42 : isTablet ? 0.58 : 0.76;
+  const bookScale = isSmallMobile ? 0.35 : isMobile ? 0.40 : isTablet ? 0.58 : 0.76;
 
   // Custom crisp triangular corner-fold geometry aligned flush to bottom-right corner
   const cornerTriangleGeo = useMemo(() => {

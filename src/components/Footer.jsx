@@ -1,18 +1,17 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer({ onOpenDemo }) {
-  const [legalModal, setLegalModal] = useState(null);
-
   return (
     <footer className="bg-brand-forest border-t border-brand-travertine/20 text-brand-cream relative z-10 pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
           {/* Brand Info & EXACT LOGO */}
           <div className="lg:col-span-5 space-y-6">
-            <a href="#" className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3">
               <div className="relative h-12 w-12 rounded-full overflow-hidden flex items-center justify-center bg-transparent">
                 <img
                   src="/assets/logo/salesmuse-logo.png"
@@ -28,7 +27,7 @@ export default function Footer({ onOpenDemo }) {
                   Spatial Sales Intelligence
                 </span>
               </div>
-            </a>
+            </Link>
 
             <p className="text-sm text-brand-cream/70 font-light leading-relaxed max-w-sm">
               The AI-powered visual sales platform for world-class luxury hotels, private island resorts, and bespoke travel curators.
@@ -53,10 +52,10 @@ export default function Footer({ onOpenDemo }) {
               Platform
             </h5>
             <ul className="space-y-2.5 text-sm text-brand-cream/75">
-              <li><a href="#platform" className="hover:text-brand-pink transition-colors">AI Composer</a></li>
-              <li><a href="#platform" className="hover:text-brand-pink transition-colors">Brand Studio</a></li>
-              <li><a href="#platform" className="hover:text-brand-pink transition-colors">Experience Vault</a></li>
-              <li><a href="#platform" className="hover:text-brand-pink transition-colors">3D Monograph</a></li>
+              <li><Link to="/platform" className="hover:text-brand-pink transition-colors">Platform Overview</Link></li>
+              <li><Link to="/studio" className="hover:text-brand-pink transition-colors">SalesMuse Studio</Link></li>
+              <li><Link to="/demos/hotel" className="hover:text-brand-pink transition-colors">Demo A: Hotel Proposal</Link></li>
+              <li><Link to="/demos/travel" className="hover:text-brand-pink transition-colors">Demo B: Travel Proposal</Link></li>
             </ul>
           </div>
 
@@ -66,10 +65,10 @@ export default function Footer({ onOpenDemo }) {
               Solutions
             </h5>
             <ul className="space-y-2.5 text-sm text-brand-cream/75">
-              <li><a href="#solutions" className="hover:text-brand-pink transition-colors">Hotels & Resorts</a></li>
-              <li><a href="#solutions" className="hover:text-brand-pink transition-colors">Travel Brands</a></li>
-              <li><a href="#solutions" className="hover:text-brand-pink transition-colors">Private Aviation</a></li>
-              <li><a href="#solutions" className="hover:text-brand-pink transition-colors">Yacht Charters</a></li>
+              <li><Link to="/solutions/hotels" className="hover:text-brand-pink transition-colors">Hotels & Resorts</Link></li>
+              <li><Link to="/solutions/travel" className="hover:text-brand-pink transition-colors">Travel Brands</Link></li>
+              <li><Link to="/p/sample-proposal" className="hover:text-brand-pink transition-colors">3D Monograph Sample</Link></li>
+              <li><Link to="/about" className="hover:text-brand-pink transition-colors">About SalesMuse</Link></li>
             </ul>
           </div>
 
@@ -81,63 +80,43 @@ export default function Footer({ onOpenDemo }) {
             <p className="text-xs text-brand-cream/70 leading-relaxed">
               Experience a custom proposal created using your property’s live images and inventory.
             </p>
-            <button
-              onClick={onOpenDemo}
-              className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-wider text-brand-pink hover:text-white transition-colors"
-            >
-              <span>Schedule VIP Consultation</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex flex-col items-start gap-2">
+              <button
+                onClick={onOpenDemo}
+                className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-wider text-brand-pink hover:text-white transition-colors"
+              >
+                <span>Schedule VIP Consultation</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <Link
+                to="/contact"
+                className="text-xs text-brand-travertine/80 hover:text-white transition-colors"
+              >
+                Or open full Contact & Demo page →
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
         <div className="pt-8 border-t border-brand-travertine/15 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-cream/60 gap-4">
-          <p className="text-center sm:text-left">© {CURRENT_YEAR} SalesMuse Inc. All rights reserved. Mediterranean Editorial Edition.</p>
-          <div className="flex items-center gap-6">
-            <button onClick={() => setLegalModal('privacy')} className="hover:text-brand-travertine transition-colors">
+          <p className="text-center sm:text-left">© {CURRENT_YEAR} SalesMuse. Mediterranean Editorial Edition.</p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link to="/privacy" className="hover:text-brand-travertine transition-colors">
               Privacy Policy
-            </button>
-            <button onClick={() => setLegalModal('terms')} className="hover:text-brand-travertine transition-colors">
+            </Link>
+            <Link to="/terms" className="hover:text-brand-travertine transition-colors">
               Terms and Conditions
-            </button>
-            <button onClick={onOpenDemo} className="hover:text-brand-pink transition-colors">
+            </Link>
+            <Link to="/cookies" className="hover:text-brand-travertine transition-colors">
+              Cookie Policy
+            </Link>
+            <Link to="/contact" className="hover:text-brand-pink transition-colors">
               Contact
-            </button>
+            </Link>
           </div>
         </div>
       </div>
-
-      {legalModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-forest/80 backdrop-blur-sm" onClick={() => setLegalModal(null)}>
-          <div
-            className="bg-brand-cream text-brand-forest rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-brand-travertine space-y-4 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setLegalModal(null)}
-              aria-label="Close legal dialog"
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-brand-travertine/30 text-brand-forest/70"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <h4 className="font-editorial text-2xl font-bold">
-              {legalModal === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions'}
-            </h4>
-            <p className="text-xs text-brand-forest/80 leading-relaxed">
-              {legalModal === 'privacy'
-                ? 'SalesMuse respects the confidentiality of every hospitality partner and guest enquiry. All property catalogues, bespoke client dossiers, and contact submissions are encrypted and handled strictly under GDPR and enterprise hospitality privacy standards.'
-                : 'Access to the SalesMuse spatial proposal platform, brand intelligence tools, and interactive 3D monograph assets is licensed per authorized hospitality group or bespoke travel agency.'}
-            </p>
-            <button
-              onClick={() => setLegalModal(null)}
-              className="px-5 py-2 rounded-full bg-brand-emerald text-brand-cream text-xs font-semibold uppercase tracking-wider"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }

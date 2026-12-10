@@ -1,40 +1,52 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export default function Navbar({ onOpenDemo }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isLightPage = ['/privacy', '/terms', '/cookies'].includes(location.pathname);
+  const useDarkText = scrolled || isLightPage;
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleHowItWorks = (e) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (location.pathname === '/') {
+      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/#how-it-works');
+    }
+  };
+
   const navLinks = [
-    { name: 'Platform', href: '#platform' },
-    { name: 'Solutions', href: '#solutions' },
-    { name: 'How It Works', href: '#how-it-works' },
-    { name: 'About', href: '#about' },
+    { name: 'Platform', to: '/platform' },
+    { name: 'Solutions', to: '/solutions' },
+    { name: 'How It Works', to: '/#how-it-works', onClick: handleHowItWorks },
+    { name: 'About', to: '/about' },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-brand-cream/90 backdrop-blur-md shadow-sm border-b border-brand-travertine/40 py-3.5'
+        useDarkText
+          ? 'bg-brand-cream/95 backdrop-blur-md shadow-sm border-b border-brand-travertine/40 py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Brand Logo - STRICTLY PRESERVED AS-IS */}
-        <a href="#" className="flex items-center gap-3 group">
+        <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 group">
           <div className="relative h-11 w-11 md:h-12 md:w-12 rounded-full overflow-hidden shadow-sm flex items-center justify-center bg-transparent">
             <img
               src="/assets/logo/salesmuse-logo.png"
@@ -45,48 +57,77 @@ export default function Navbar({ onOpenDemo }) {
           <div className="flex flex-col">
             <span
               className={`font-editorial text-2xl md:text-3xl font-bold tracking-tight transition-colors ${
-                scrolled ? 'text-brand-forest' : 'text-brand-cream'
+                useDarkText ? 'text-brand-forest' : 'text-brand-cream'
               }`}
             >
               SalesMuse
             </span>
             <span
               className={`text-[9px] tracking-[0.24em] uppercase font-sans font-semibold -mt-1 transition-colors ${
-                scrolled ? 'text-brand-emerald' : 'text-brand-travertine'
+                useDarkText ? 'text-brand-emerald' : 'text-brand-travertine'
               }`}
             >
               Haute Visual Proposals
             </span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`text-sm font-medium tracking-wide transition-all hover:text-brand-pink relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-brand-pink hover:after:w-full after:transition-all ${
-                scrolled ? 'text-brand-forest' : 'text-brand-cream'
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+          {navLinks.map((link) =>
+            link.onClick ? (
+              <a
+                key={link.name}
+                href={link.to}
+                onClick={link.onClick}
+                className={`text-sm font-medium tracking-wide transition-all hover:text-brand-pink relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-brand-pink hover:after:w-full after:transition-all ${
+                  useDarkText ? 'text-brand-forest' : 'text-brand-cream'
+                }`}
+              >
+                {link.name}
+              </a>
+            ) : (
+              <Link
+                key={link.name}
+                to={link.to}
+                className={`text-sm font-medium tracking-wide transition-all hover:text-brand-pink relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-brand-pink hover:after:w-full after:transition-all ${
+                  location.pathname === link.to
+                    ? 'text-brand-pink after:w-full'
+                    : useDarkText
+                    ? 'text-brand-forest'
+                    : 'text-brand-cream'
+                }`}
+              >
+                {link.name}
+              </Link>
+            )
+          )}
+          <Link
+            to="/demos/hotel"
+            className={`text-sm font-medium tracking-wide transition-all hover:text-brand-pink relative py-1 ${
+              location.pathname.startsWith('/demos')
+                ? 'text-brand-pink'
+                : useDarkText
+                ? 'text-brand-forest'
+                : 'text-brand-cream'
+            }`}
+          >
+            Demos
+          </Link>
         </nav>
 
         {/* Desktop CTA Buttons */}
-        <div className="hidden lg:flex items-center gap-4">
-          <a
-            href="#solutions"
-            className={`text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full transition-colors ${
-              scrolled
-                ? 'text-brand-emerald hover:text-brand-pink'
-                : 'text-brand-cream/90 hover:text-white'
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            to="/studio"
+            className={`text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border transition-colors ${
+              useDarkText
+                ? 'border-brand-emerald/30 text-brand-emerald hover:border-brand-pink hover:text-brand-pink'
+                : 'border-brand-travertine/35 text-brand-cream/95 hover:text-white hover:border-white'
             }`}
           >
-            Explore
-          </a>
+            Studio
+          </Link>
           <button
             onClick={onOpenDemo}
             className="group relative inline-flex items-center gap-2 bg-brand-pink text-white text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-full overflow-hidden shadow-glow-pink hover:bg-opacity-95 transition-all transform hover:-translate-y-0.5"
@@ -101,7 +142,7 @@ export default function Navbar({ onOpenDemo }) {
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className={`lg:hidden p-2 rounded-lg transition-colors ${
-            scrolled
+            useDarkText
               ? 'text-brand-forest hover:bg-brand-travertine/30'
               : 'text-brand-cream bg-brand-forest/60 border border-brand-travertine/30 backdrop-blur-md'
           }`}
@@ -114,16 +155,41 @@ export default function Navbar({ onOpenDemo }) {
       {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#FFF1E3] border-b border-brand-travertine px-6 py-6 space-y-4 shadow-2xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-brand-forest font-editorial text-2xl hover:text-brand-pink transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.onClick ? (
+              <a
+                key={link.name}
+                href={link.to}
+                onClick={link.onClick}
+                className="block text-brand-forest font-editorial text-2xl hover:text-brand-pink transition-colors"
+              >
+                {link.name}
+              </a>
+            ) : (
+              <Link
+                key={link.name}
+                to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-brand-forest font-editorial text-2xl hover:text-brand-pink transition-colors"
+              >
+                {link.name}
+              </Link>
+            )
+          )}
+          <Link
+            to="/demos/hotel"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-brand-forest font-editorial text-2xl hover:text-brand-pink transition-colors"
+          >
+            Live Sample Demos
+          </Link>
+          <Link
+            to="/studio"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-brand-emerald font-editorial text-2xl font-bold hover:text-brand-pink transition-colors"
+          >
+            SalesMuse Studio
+          </Link>
           <div className="pt-4 border-t border-brand-travertine/60 flex flex-col gap-3">
             <button
               onClick={() => {
