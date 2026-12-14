@@ -7,18 +7,18 @@ export default function AudienceSection({ onOpenDemo }) {
   const [activeAudience, setActiveAudience] = useState('hotels');
 
   const hotelPillars = [
-    { title: 'Luxury Rooms & Suites', desc: 'Showcase penthouse residences with panoramic ocean vistas and spatial floorplans.', img: luxuryImages.presidentialSuite },
-    { title: 'Michelin Dining & Cellars', desc: 'Embed private chef degustations, sommelier wine pairings, and cliffside dinners.', img: luxuryImages.privateDining },
-    { title: 'Spa & Wellness Sanctuaries', desc: 'Present restorative thermal cures, private cabanas, and holistic retreat packages.', img: luxuryImages.spaSanctuary },
-    { title: 'Celebration & Buyouts', desc: 'Draft full property buyout proposals for destination weddings and milestone gatherings.', img: luxuryImages.cliffsideTerrace }
-  ];
+  { title: 'Luxury Rooms & Suites', desc: 'Showcase penthouse residences with panoramic ocean vistas and spatial floorplans.', img: '/assets/home/hotels-resorts-hero.jpg' },
+  { title: 'Michelin Dining & Cellars', desc: 'Embed private chef degustations, sommelier wine pairings, and cliffside dinners.', img: '/assets/home/demo-cliffside-degustation.jpg' },
+  { title: 'Spa & Wellness Sanctuaries', desc: 'Present restorative thermal cures, private cabanas, and holistic retreat packages.', img: luxuryImages.spaSanctuary },
+  { title: 'Celebration & Buyouts', desc: 'Draft full property buyout proposals for destination weddings and milestone gatherings.', img: luxuryImages.cliffsideTerrace }
+];
 
   const travelPillars = [
-    { title: 'Bespoke Curated Itineraries', desc: 'Day-by-day spatial journeys across private islands, coastal villas, and hidden lagoons.', img: luxuryImages.amalfiCoast },
-    { title: 'Private Yacht Charters', desc: 'Integrate Riva speedboats, Sunseekers, and crewed catamarans with live routing.', img: luxuryImages.yachtCharter },
-    { title: 'Helicopter & Aviation Transfers', desc: 'Present seamless twin-engine arrivals and panoramic scenic flights directly into estates.', img: luxuryImages.heliTransfer },
-    { title: 'Rare Cultural Access', desc: 'Offer private gallery viewings after-hours, aristocrat garden tours, and private expeditions.', img: luxuryImages.cliffsideVilla }
-  ];
+  { title: 'Bespoke Curated Itineraries', desc: 'Day-by-day spatial journeys across private islands, coastal villas, and hidden lagoons.', img: '/assets/home/learn-more-itineraries.jpg' },
+  { title: 'Private Yacht Charters', desc: 'Integrate Riva speedboats, Sunseekers, and crewed catamarans with live routing.', img: '/assets/home/learn-more-yacht-charters.jpg' },
+  { title: 'Helicopter & Aviation Transfers', desc: 'Present seamless twin-engine arrivals and panoramic scenic flights directly into estates.', img: '/assets/home/learn-more-helicopter.jpg' },
+  { title: 'Rare Cultural Access', desc: 'Offer private gallery viewings after-hours, aristocrat garden tours, and private expeditions.', img: '/assets/home/learn-more-cultural-access.jpg' }
+];
 
   return (
     <section id="solutions" className="relative py-20 sm:py-28 md:py-36 bg-brand-cream overflow-hidden">
@@ -117,7 +117,7 @@ export default function AudienceSection({ onOpenDemo }) {
 
                     <div className="lg:col-span-6 relative h-80 sm:h-96 lg:h-[520px] overflow-hidden">
                       <img
-                        src={luxuryImages.presidentialSuite}
+                        src="/assets/home/hotels-resorts-hero.jpg"
                         alt="Hotels & Resorts"
                         loading="lazy"
                         decoding="async"
@@ -215,7 +215,7 @@ export default function AudienceSection({ onOpenDemo }) {
 
                     <div className="lg:col-span-6 relative h-80 sm:h-96 lg:h-[520px] overflow-hidden">
                       <img
-                        src={luxuryImages.yachtCharter}
+                        src="/assets/home/travel-brands-hero.jpg"
                         alt="Travel Brands"
                         loading="lazy"
                         decoding="async"

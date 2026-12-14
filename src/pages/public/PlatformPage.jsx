@@ -26,7 +26,7 @@ const CAPABILITIES = [
       'Compose structured narratives using only verified catalogue suites, packages, and pricing',
       'Edit every section, welcome message, and line item prior to client delivery',
     ],
-    image: luxuryImages.presidentialSuite,
+    image: luxuryImages.aiProposalSuite,
     previewBadge: 'Drafts from Live Catalogue',
   },
   {
@@ -56,7 +56,7 @@ const CAPABILITIES = [
       'Store editorial photography, rich descriptions, categories, and transparent pricing',
       'Tag high-margin private transfers, yacht charters, and cellar tastings as optional upgrades',
     ],
-    image: luxuryImages.yachtCharter,
+    image: luxuryImages.experienceCatalogueYacht,
     previewBadge: 'Hotels & Travel Taxonomies',
   },
   {
@@ -71,7 +71,7 @@ const CAPABILITIES = [
       'Clear chapter breakdown across accommodation, dining, wellness, and curated activities',
       'Responsive across desktop, tablet, and mobile so partners can review effortlessly',
     ],
-    image: luxuryImages.cliffsideVilla,
+   	image: luxuryImages.cliffsideTerrace,
     previewBadge: 'Shareable Web Monographs',
   },
   {
@@ -86,7 +86,7 @@ const CAPABILITIES = [
       'Real-time pricing recalculation separated cleanly between core inclusions and upgrades',
       'Optional guest notes and special requests captured alongside selections',
     ],
-    image: luxuryImages.privateDining,
+    image: '/assets/platform/platform-customer-customisation.jpg',
     previewBadge: 'Interactive Upgrade Selection',
   },
   {
@@ -101,7 +101,7 @@ const CAPABILITIES = [
       'Capture customer selections and enquiries directly into your Studio workspace',
       'Designed for seamless future integration with PMS, CRM, and email pipelines',
     ],
-    image: luxuryImages.cliffsideTerrace,
+    image: '/assets/platform/platform-proposal-sharing.jpg',
     previewBadge: 'Studio Sync Ready',
   },
 ];

@@ -26,13 +26,13 @@ export const DEFAULT_MEDIA_LIBRARY = [
   { id: 'm1', title: 'Mediterranean Open Ocean Vista', category: 'Coastline', url: luxuryImages.oceanHero },
   { id: 'm2', title: 'Amalfi Cliffside Headland', category: 'Destination', url: luxuryImages.amalfiCoast },
   { id: 'm3', title: 'Aegean Sea & Whitewashed Arches', category: 'Architecture', url: luxuryImages.aegeanSea },
-  { id: 'm4', title: 'Cliffside Villa Stone Terrace', category: 'Architecture', url: luxuryImages.cliffsideVilla },
-  { id: 'm5', title: 'Panoramic Ocean Suite', category: 'Suites', url: luxuryImages.presidentialSuite },
-  { id: 'm6', title: 'Sunset Seafront Terrace', category: 'Dining', url: luxuryImages.cliffsideTerrace },
+  { id: 'm4', title: 'Cliffside Villa Stone Terrace', category: 'Architecture', url: '/assets/studio/media-library/media-cliffside-villa-terrace.jpg' },
+  { id: 'm5', title: 'Panoramic Ocean Suite', category: 'Suites', url: '/assets/studio/media-library/media-panoramic-ocean-suite.jpg' },
+  { id: 'm6', title: 'Sunset Seafront Terrace', category: 'Dining', url: '/assets/studio/media-library/media-sunset-seafront-terrace.jpg' },
   { id: 'm7', title: 'Private Wellness Sanctuary', category: 'Spa', url: luxuryImages.spaSanctuary },
-  { id: 'm8', title: 'Cliffside Degustation Dining', category: 'Dining', url: luxuryImages.privateDining },
-  { id: 'm9', title: 'Mediterranean Yacht Charter', category: 'Experiences', url: luxuryImages.yachtCharter },
-  { id: 'm10', title: 'Coastal Helicopter Transfer', category: 'Transfers', url: luxuryImages.heliTransfer },
+  { id: 'm8', title: 'Cliffside Degustation Dining', category: 'Dining', url: '/assets/studio/media-library/media-cliffside-degustation-dining.jpg' },
+  { id: 'm9', title: 'Mediterranean Yacht Charter', category: 'Experiences', url: '/assets/studio/media-library/media-mediterranean-yacht-charter.jpg' },
+  { id: 'm10', title: 'Coastal Helicopter Transfer', category: 'Transfers', url: '/assets/studio/media-library/media-coastal-helicopter-transfer.jpg' },
   { id: 'm11', title: 'Golden Hour Coastline Cove', category: 'Coastline', url: luxuryImages.sunsetCove },
   { id: 'm12', title: 'Bougainvillea Coastal Arch', category: 'Architecture', url: luxuryImages.bougainvilleaArch },
 ];
@@ -46,7 +46,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Sunlit travertine master suite overlooking the Tyrrhenian horizon with private terrace and dedicated butler.',
     price: 2900,
     unit: 'per night',
-    image: luxuryImages.presidentialSuite,
+    image: '/assets/studio/experience-catalogue/catalogue-belvedere-suite.jpg',
     isUpgrade: false,
   },
   {
@@ -57,7 +57,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Handcrafted Mediterranean limestone interiors opening onto a private juliet balcony above the sea.',
     price: 1150,
     unit: 'per night',
-    image: luxuryImages.cliffsideVilla,
+    image: '/assets/studio/experience-catalogue/catalogue-seafront-room.jpg',
     isUpgrade: false,
   },
   {
@@ -68,7 +68,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Seasonal coastal tasting menu under fragrant lemon trees paired with southern Italian vintages.',
     price: 680,
     unit: 'per evening',
-    image: luxuryImages.privateDining,
+    image: '/assets/studio/experience-catalogue/catalogue-tasting-menu.jpg',
     isUpgrade: false,
   },
   {
@@ -79,7 +79,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Mineral thermal immersion carved into the coastal rock with organic rosemary and citrus infusions.',
     price: 520,
     unit: 'per couple',
-    image: luxuryImages.spaSanctuary,
+    image: '/assets/studio/experience-catalogue/catalogue-thermal-ritual.jpg',
     isUpgrade: false,
   },
   {
@@ -90,7 +90,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Depart directly from the private jetty to explore hidden coves with vintage aperitivo onboard.',
     price: 2850,
     unit: 'per charter',
-    image: luxuryImages.yachtCharter,
+    image: '/assets/studio/experience-catalogue/catalogue-sunset-cruise.jpg',
     isUpgrade: false,
   },
   {
@@ -101,7 +101,7 @@ export const DEFAULT_HOTEL_CATALOGUE = [
     description: 'Seamless private aviation transfer landing directly at the property helipad.',
     price: 2800,
     unit: 'one-way upgrade',
-    image: luxuryImages.heliTransfer,
+    image: '/assets/studio/experience-catalogue/catalogue-helipad-arrival.jpg',
     isUpgrade: true,
   },
 ];
@@ -227,7 +227,7 @@ function buildInitialWorkspace() {
             title: 'The Belvedere Panorama Suite',
             subtitle: '240 sq.m Cliffside Residence • Open Ocean Horizon',
             description: 'Sunlit travertine master suite overlooking the Tyrrhenian horizon with private terrace and dedicated butler.',
-            image: luxuryImages.presidentialSuite,
+            image: '/assets/studio/experience-catalogue/catalogue-belvedere-suite.jpg',
             highlights: ['Open Ocean Horizon', 'Private Butler Service'],
             includedPrice: 14500,
             priceLabel: '5 Nights × €2,900 (Sample)',
@@ -238,7 +238,7 @@ function buildInitialWorkspace() {
             title: 'Terrazza Limonaia Tasting Menu',
             subtitle: '7-Course Coastal Degustation for Two',
             description: 'Seasonal coastal tasting menu under fragrant lemon trees paired with southern Italian vintages.',
-            image: luxuryImages.privateDining,
+            image: '/assets/studio/experience-catalogue/catalogue-tasting-menu.jpg',
             highlights: ['Sommelier Pairing', 'Lemon Pergola Setting'],
             includedPrice: 680,
             priceLabel: 'Curated Dining (Sample)',
@@ -249,7 +249,7 @@ function buildInitialWorkspace() {
             title: "Riva 56' Rivale Sunset Cruise",
             subtitle: 'Half-Day Private Yacht Charter to Capri',
             description: 'Depart directly from the private jetty to explore hidden coves with vintage aperitivo onboard.',
-            image: luxuryImages.yachtCharter,
+            image: '/assets/studio/experience-catalogue/catalogue-sunset-cruise.jpg',
             highlights: ['Private Captain', 'Direct Jetty Departure'],
             includedPrice: 2850,
             priceLabel: 'Private Sea Charter (Sample)',
@@ -261,7 +261,7 @@ function buildInitialWorkspace() {
             title: 'Twin-Engine Helipad Arrival',
             category: 'Upgrades',
             description: 'Seamless private aviation transfer landing directly at the property helipad.',
-            image: luxuryImages.heliTransfer,
+            image: '/assets/studio/experience-catalogue/catalogue-helipad-arrival.jpg',
             price: 2800,
           },
         ],
@@ -292,7 +292,76 @@ export function loadWorkspace() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
       return initial;
     }
-    return JSON.parse(raw);
+    const workspace = JSON.parse(raw);
+
+const sampleProposalImages = {
+  'cat-h1': '/assets/studio/experience-catalogue/catalogue-belvedere-suite.jpg',
+  'cat-h3': '/assets/studio/experience-catalogue/catalogue-tasting-menu.jpg',
+  'cat-h5': '/assets/studio/experience-catalogue/catalogue-sunset-cruise.jpg',
+  'cat-h6': '/assets/studio/experience-catalogue/catalogue-helipad-arrival.jpg',
+};
+
+if (Array.isArray(workspace.proposals)) {
+  workspace.proposals = workspace.proposals.map((proposal) => {
+    if (proposal.id !== 'prop-sample-1') return proposal;
+
+    return {
+      ...proposal,
+      sections: proposal.sections.map((section) =>
+        sampleProposalImages[section.id]
+          ? { ...section, image: sampleProposalImages[section.id] }
+          : section
+      ),
+      upgrades: proposal.upgrades.map((upgrade) =>
+        sampleProposalImages[upgrade.id]
+          ? { ...upgrade, image: sampleProposalImages[upgrade.id] }
+          : upgrade
+      ),
+    };
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+}
+
+
+if (workspace.businessProfile?.type === 'hotel' && Array.isArray(workspace.catalogue)) {
+  const catalogueImages = {
+    'cat-h1': '/assets/studio/experience-catalogue/catalogue-belvedere-suite.jpg',
+    'cat-h2': '/assets/studio/experience-catalogue/catalogue-seafront-room.jpg',
+    'cat-h3': '/assets/studio/experience-catalogue/catalogue-tasting-menu.jpg',
+    'cat-h4': '/assets/studio/experience-catalogue/catalogue-thermal-ritual.jpg',
+    'cat-h5': '/assets/studio/experience-catalogue/catalogue-sunset-cruise.jpg',
+    'cat-h6': '/assets/studio/experience-catalogue/catalogue-helipad-arrival.jpg',
+  };
+
+  workspace.catalogue = workspace.catalogue.map((item) =>
+    catalogueImages[item.id]
+      ? { ...item, image: catalogueImages[item.id] }
+      : item
+  );
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+}
+if (Array.isArray(workspace.mediaLibrary)) {
+  const mediaLibraryImages = {
+    m4: '/assets/studio/media-library/media-cliffside-villa-terrace.jpg',
+    m5: '/assets/studio/media-library/media-panoramic-ocean-suite.jpg',
+    m6: '/assets/studio/media-library/media-sunset-seafront-terrace.jpg',
+    m8: '/assets/studio/media-library/media-cliffside-degustation-dining.jpg',
+    m9: '/assets/studio/media-library/media-mediterranean-yacht-charter.jpg',
+    m10: '/assets/studio/media-library/media-coastal-helicopter-transfer.jpg',
+  };
+
+  workspace.mediaLibrary = workspace.mediaLibrary.map((item) =>
+    mediaLibraryImages[item.id]
+      ? { ...item, url: mediaLibraryImages[item.id] }
+      : item
+  );
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+}
+
+return workspace;
   } catch {
     return buildInitialWorkspace();
   }
@@ -447,4 +516,57 @@ export function generateDemoProposalDraft({
     sections,
     upgrades,
   };
+}
+
+
+const DEMO_REQUESTS_KEY = 'salesmuse_demo_requests_v1';
+const CONTACT_ENQUIRIES_KEY = 'salesmuse_contact_enquiries_v1';
+
+function saveFormRecord(key, record) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+    const records = Array.isArray(existing) ? existing : [];
+
+    const updated = [record, ...records];
+    localStorage.setItem(key, JSON.stringify(updated));
+
+    return record;
+  } catch (error) {
+    console.error('SalesMuse form storage failed:', error);
+    return null;
+  }
+}
+
+export function recordDemoRequest(formData) {
+  return saveFormRecord(DEMO_REQUESTS_KEY, {
+    id: `demo-${Date.now()}`,
+    ...formData,
+    submittedAt: new Date().toLocaleString(),
+  });
+}
+
+export function recordContactEnquiry(formData) {
+  return saveFormRecord(CONTACT_ENQUIRIES_KEY, {
+    id: `contact-${Date.now()}`,
+    ...formData,
+    submittedAt: new Date().toLocaleString(),
+  });
+}
+
+export function getDemoRequests() {
+  try {
+    const records = JSON.parse(localStorage.getItem(DEMO_REQUESTS_KEY) || '[]');
+    return Array.isArray(records) ? records : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getContactEnquiries() {
+  try {
+    const records = JSON.parse(localStorage.getItem(CONTACT_ENQUIRIES_KEY) || '[]');
+    return Array.isArray(records) ? records : [];
+  } catch {
+    return [];
+  }
 }

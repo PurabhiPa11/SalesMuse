@@ -169,7 +169,7 @@ export default function ProductShowcase({ onOpenDemo }) {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="rounded-lg overflow-hidden relative h-28">
                             <img
-                              src={luxuryImages.presidentialSuite}
+                              src={luxuryImages.aiProposalSuite}
                               alt="Suite"
                               loading="lazy"
                               decoding="async"
@@ -181,7 +181,7 @@ export default function ProductShowcase({ onOpenDemo }) {
                           </div>
                           <div className="rounded-lg overflow-hidden relative h-28">
                             <img
-                              src={luxuryImages.yachtCharter}
+                              src={luxuryImages.aiProposalYacht}
                               alt="Yacht"
                               loading="lazy"
                               decoding="async"
@@ -233,7 +233,7 @@ export default function ProductShowcase({ onOpenDemo }) {
                     <div className="space-y-4">
                       <div className="p-4 rounded-xl bg-brand-cream/10 border border-brand-travertine/30 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                         <img
-                          src={luxuryImages.yachtCharter}
+                          src={luxuryImages.experienceCatalogueYacht}
                           alt="Excursion"
                           loading="lazy"
                           decoding="async"

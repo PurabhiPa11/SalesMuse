@@ -16,6 +16,14 @@ export const luxuryImages = {
   heliTransfer: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop', // Helicopter arriving at coastline
   sunsetCove: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2400&auto=format&fit=crop', // Golden hour Mediterranean coastline
   bougainvilleaArch: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=2000&auto=format&fit=crop', // Tropical pink flowers & coastline
+
+  // New dedicated Home page images
+  stage1AssetCatalogue: '/assets/home/stage-1-asset-catalogue.jpg',
+  stage2AIComposition: '/assets/home/stage-2-ai-composition.jpg',
+  stage3CustomerExploration: '/assets/home/stage-3-customer-exploration.jpg',
+  aiProposalSuite: '/assets/home/ai-proposal-suite.jpg',
+  aiProposalYacht: '/assets/home/ai-proposal-yacht.jpg',
+  experienceCatalogueYacht: '/assets/home/experience-catalogue-yacht.jpg',
 };
 
 // How It Works Steps
@@ -25,7 +33,7 @@ export const howItWorksSteps = [
     title: 'BRING YOUR WORLD',
     subtitle: 'Asset & Catalogue Sync',
     description: 'Connect your property PMS, upload master suites, approved imagery, bespoke excursions, seasonal tasting menus, and pricing rules into a unified visual vault.',
-    image: luxuryImages.cliffsideVilla,
+    image: luxuryImages.stage1AssetCatalogue,
     badge: 'Real-Time Sync',
     details: ['High-res HDR asset indexing', 'Multi-property suite taxonomy', 'Live rate & inventory hooks']
   },
@@ -34,7 +42,7 @@ export const howItWorksSteps = [
     title: 'LET AI COMPOSE',
     subtitle: 'Intelligent Proposal Generation',
     description: 'When an ultra-high-net-worth enquiry arrives, SalesMuse AI analyses guest intent and curates a tailored digital dossier in seconds, calibrated to your exact brand tone.',
-    image: luxuryImages.presidentialSuite,
+    image: luxuryImages.stage2AIComposition,
     badge: 'Generative AI Engine',
     details: ['Guest sentiment & preference parsing', 'Algorithmic room & experience pairings', 'Curated editorial copywriting']
   },
@@ -43,7 +51,7 @@ export const howItWorksSteps = [
     title: 'LET CUSTOMERS EXPLORE',
     subtitle: 'Immersive Spatial Proposals',
     description: 'Clients receive an interactive 3D proposal that feels like an architectural monograph. They browse 360° suite views, select yacht charters, and tailor their stay in real time.',
-    image: luxuryImages.yachtCharter,
+    image: luxuryImages.stage3CustomerExploration,
     badge: 'Interactive Monograph',
     details: ['3D interactive flipbook & spatial layout', 'Interactive add-on experience basket', 'Multi-currency live recalculation']
   },
@@ -66,7 +74,7 @@ export const showcaseFeatures = [
     tagline: 'Draft 7-figure bespoke proposals in 60 seconds.',
     description: 'Input guest briefs, family preferences, or celebration requirements. SalesMuse generates a tailored luxury digital book featuring curated accommodations, custom itineraries, and personalized concierge notes.',
     metrics: { speed: '12x Faster', conversion: '+38% Win Rate' },
-    previewImage: luxuryImages.presidentialSuite,
+    previewImage: luxuryImages.aiProposalSuite,
     interfaceDetails: {
       type: 'AI Generation Console',
       prompt: 'VIP Honeymoon — 5 Nights Capri Suite, Riva Yacht to Positano, Sunset Cliffside Degustation',
@@ -94,7 +102,7 @@ export const showcaseFeatures = [
     tagline: 'Turn ancillary excursions into your highest margin revenue.',
     description: 'Easily bundle helicopter transfers, private sommelier cellars, chartered catamarans, and wellness cures into interactive upgrade widgets with live availability.',
     metrics: { revenue: '+28% Ancillary Spend', uptake: '3.4 Add-ons / Booking' },
-    previewImage: luxuryImages.yachtCharter,
+    previewImage: luxuryImages.experienceCatalogueYacht,
     interfaceDetails: {
       type: 'Bespoke Add-on Matrix',
       featuredAddon: 'Sunseeker 74ft Sunset Capri Cruise & Dom Pérignon Cellar',

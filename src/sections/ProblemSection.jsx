@@ -194,7 +194,7 @@ export default function ProblemSection() {
                       {/* Add-on 1 */}
                       <div className="p-4 rounded-2xl bg-brand-cream/40 border border-brand-travertine/40 flex items-start gap-4">
                         <img
-                          src={luxuryImages.yachtCharter}
+                          src="/assets/home/demo-riva-yacht.jpg"
                           alt="Riva Yacht"
                           loading="lazy"
                           decoding="async"
@@ -214,7 +214,7 @@ export default function ProblemSection() {
                       {/* Add-on 2 */}
                       <div className="p-4 rounded-2xl bg-brand-cream/40 border border-brand-travertine/40 flex items-start gap-4">
                         <img
-                          src={luxuryImages.privateDining}
+                          src="/assets/home/demo-cliffside-degustation.jpg"
                           alt="Dining"
                           loading="lazy"
                           decoding="async"

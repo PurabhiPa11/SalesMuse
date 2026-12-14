@@ -36,7 +36,7 @@ export const DEMO_PROPOSALS = {
         subtitle: '240 sq.m Indoor-Outdoor Residence • Direct Horizon Terrace',
         description:
           'Perched high above the coastal headland with arched travertine colonnades, sunlit limestone floors, private plunge terrace, and dedicated butler service.',
-        image: luxuryImages.presidentialSuite,
+        image: '/assets/demos/demo-a-chapter-1-suite.jpg',
         highlights: ['Uninterrupted Open Sea View', 'Private Travertine Sun Terrace', 'Dedicated 24h Estate Butler', 'Daily Coastal Breakfast on Terrace'],
         includedPrice: 14500,
         priceLabel: '5 Nights Residence (Sample)',
@@ -48,7 +48,7 @@ export const DEMO_PROPOSALS = {
         subtitle: 'Seven-Course Coastal Tasting Under the Lemon Pergola',
         description:
           'An intimate candlelit tasting menu crafted from line-caught Mediterranean seafood, heirloom citrus, and rare Campanian vintages curated by our head sommelier.',
-        image: luxuryImages.privateDining,
+        image: '/assets/home/demo-cliffside-degustation.jpg',
         highlights: ['Private Cliffside Table for Two', 'Sommelier Vintage Flight', 'Bespoke Anniversary Menu', 'Acoustic Mandolin & Strings Option'],
         includedPrice: 1200,
         priceLabel: 'Included Curated Evening (Sample)',
@@ -72,7 +72,7 @@ export const DEMO_PROPOSALS = {
         subtitle: 'Half-Day Private Coastal Charter along the Faraglioni',
         description:
           'Step aboard directly from our private sea jetty for an afternoon voyage past Li Galli islands and Capri sea grottos with chilled Franciacorta onboard.',
-        image: luxuryImages.yachtCharter,
+        image: '/assets/demos/demo-a-chapter-2-dining.jpg',
         highlights: ['Private Captain & Crew', 'Direct Jetty Boarding', 'Chilled Vintage Aperitivo', 'Swim Stops in Hidden Coves'],
         includedPrice: 2850,
         priceLabel: 'Included Sea Experience (Sample)',
@@ -84,7 +84,7 @@ export const DEMO_PROPOSALS = {
         title: 'Twin-Engine Helipad Arrival from Naples',
         category: 'Transfer Upgrade',
         description: 'Skip coastal traffic with a 14-minute panoramic flight landing directly on the Villa Miramare upper terrace helipad.',
-        image: luxuryImages.heliTransfer,
+        image: '/assets/demos/demo-a-upgrade-helicopter.jpg',
         price: 2800,
       },
       {
@@ -92,7 +92,7 @@ export const DEMO_PROPOSALS = {
         title: 'Private Super-Tuscan Reserve Cellar Tasting',
         category: 'Culinary Upgrade',
         description: 'Private vaulted-cellar vertical tasting featuring Sassicaia, Ornellaia, and rare aged Brunello with artisanal cheeses.',
-        image: luxuryImages.cliffsideTerrace,
+        image: '/assets/demos/demo-a-upgrade-cellar.jpg',
         price: 1450,
       },
       {
@@ -100,7 +100,7 @@ export const DEMO_PROPOSALS = {
         title: 'Upgrade to Full-Day Sunseeker 74ft Yacht Charter',
         category: 'Sea Upgrade',
         description: 'Extend your sea voyage to a full 8-hour Mediterranean exploration with onboard chef lunch and water toys.',
-        image: luxuryImages.amalfiCoast,
+        image: '/assets/demos/demo-a-upgrade-yacht.jpg',
         price: 3900,
       },
     ],
@@ -165,7 +165,7 @@ export const DEMO_PROPOSALS = {
         subtitle: 'Two Nights • Crewed Catamaran & Panarea Sanctuary',
         description:
           'Sail south toward the volcanic archipelago of Panarea and Stromboli. Anchor beside sunlit basalt sea stacks and dine aboard beneath clear Mediterranean stars.',
-        image: luxuryImages.yachtCharter,
+        image: '/assets/demos/demo-b-chapter-3-aeolian-yacht.jpg',
         highlights: ['Private 68ft Crewed Catamaran', 'Onboard Mediterranean Private Chef', 'Stromboli Twilight Volcanic Viewing', 'Snorkeling & Paddleboard Equipment'],
         includedPrice: 11500,
         priceLabel: 'Chapter 3 Private Charter Package (Sample)',
@@ -177,7 +177,7 @@ export const DEMO_PROPOSALS = {
         title: 'Scenic Helicopter Crossing: Amalfi to Panarea',
         category: 'Aviation Upgrade',
         description: 'Replace the sea crossing with a private twin-engine flight sweeping over the Bay of Naples, Mount Vesuvius, and the Aeolian craters.',
-        image: luxuryImages.heliTransfer,
+        image: '/assets/demos/demo-b-upgrade-helicopter.jpg',
         price: 4200,
       },
       {
@@ -185,7 +185,7 @@ export const DEMO_PROPOSALS = {
         title: 'Ravello Villa Cimbrone Private Terrace Dinner',
         category: 'Exclusive Access',
         description: 'Private after-hours terrace dining overlooking the Terrace of Infinity with classical trio accompaniment.',
-        image: luxuryImages.privateDining,
+        image: '/assets/demos/demo-b-upgrade-ravello-dinner.jpg',
         price: 5400,
       },
       {
@@ -193,7 +193,7 @@ export const DEMO_PROPOSALS = {
         title: 'Private Onboard Thermal & Yoga Guide',
         category: 'Wellness Package',
         description: 'Dedicated wellness specialist accompanying your two-day yacht expedition for sunrise deck sessions and recovery bodywork.',
-        image: luxuryImages.spaSanctuary,
+        image: '/assets/demos/demo-b-upgrade-yacht-wellness.jpg',
         price: 1950,
       },
     ],

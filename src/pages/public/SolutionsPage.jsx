@@ -7,32 +7,32 @@ const HOTEL_CAPABILITIES = [
   {
     title: 'Rooms & Suites',
     desc: 'Showcase signature villas, penthouses, and coastal rooms with architectural layouts and sunlit ocean photography.',
-    img: luxuryImages.presidentialSuite,
+    img: '/assets/solutions/solutions-hotel-rooms.jpg',
   },
   {
     title: 'Dining Experiences',
     desc: 'Present chef degustations, wine cellar verticals, and private cliffside terraces directly inside the enquiry dossier.',
-    img: luxuryImages.privateDining,
+   img: '/assets/solutions/solutions-hotel-dining.jpg',
   },
   {
     title: 'Spa & Wellness',
     desc: 'Highlight thermal cures, private hydrotherapy caves, and restorative multi-day wellness rituals.',
-    img: luxuryImages.spaSanctuary,
+    img: '/assets/solutions/solutions-hotel-spa.jpg',
   },
   {
     title: 'Private Experiences',
     desc: 'Bundle Riva sunset crossings, private jetty departures, and bespoke coastal excursions seamlessly.',
-    img: luxuryImages.yachtCharter,
+    img: '/assets/solutions/solutions-hotel-private-experiences.jpg',
   },
   {
     title: 'Celebrations & Occasions',
     desc: 'Compose memorable proposals for milestone anniversaries, intimate weddings, and full-estate buyouts.',
-    img: luxuryImages.cliffsideTerrace,
+    img: '/assets/solutions/solutions-hotel-celebrations.jpg',
   },
   {
     title: 'Premium Upgrades',
     desc: 'Empower guests to add helicopter arrivals, cellar tastings, or suite upgrades with live transparent totals.',
-    img: luxuryImages.heliTransfer,
+    img: '/assets/solutions/solutions-hotel-upgrades.jpg',
   },
 ];
 
@@ -40,32 +40,32 @@ const TRAVEL_CAPABILITIES = [
   {
     title: 'Destinations',
     desc: 'Tell the visual story of every coastline, island, and cultural enclave before the traveller boards.',
-    img: luxuryImages.amalfiCoast,
+    img: '/assets/solutions/solutions-travel-destinations.jpg',
   },
   {
     title: 'Accommodation',
     desc: 'Curate boutique palazzos, cliffside villas, and private island residences across multi-stop journeys.',
-    img: luxuryImages.aegeanSea,
+    img: '/assets/solutions/solutions-travel-accommodation.jpg',
   },
   {
     title: 'Bespoke Itineraries',
     desc: 'Arrange multi-day chapters with effortless flow across sea transfers, land drives, and aviation hops.',
-    img: luxuryImages.cliffsideVilla,
+    img: '/assets/solutions/solutions-travel-itineraries.jpg',
   },
   {
     title: 'Activities & Experiences',
     desc: 'Present private museum openings, agronomist lunches, and volcanic sea expeditions with vivid context.',
-    img: luxuryImages.yachtCharter,
+    img: '/assets/solutions/solutions-travel-activities.jpg',
   },
   {
     title: 'Travel Packages',
     desc: 'Combine stays, transfers, and guided discoveries into cohesive, transparent package valuations.',
-    img: luxuryImages.sunsetCove,
+    img: '/assets/solutions/solutions-travel-packages.jpg',
   },
   {
     title: 'Premium Upgrades',
     desc: 'Offer twin-engine scenic helicopter crossings, after-hours palazzo galas, and onboard wellness specialists.',
-    img: luxuryImages.heliTransfer,
+    img: '/assets/solutions/solutions-travel-upgrades.jpg',
   },
 ];
 
@@ -192,7 +192,7 @@ export default function SolutionsPage({ initialTab = 'hotels', onOpenDemo }) {
           <div className="lg:col-span-6">
             <div className="rounded-2xl overflow-hidden aspect-[4/3] shadow-xl border border-brand-travertine/40 relative">
               <img
-                src={activeWorld === 'hotels' ? luxuryImages.presidentialSuite : luxuryImages.yachtCharter}
+               src={activeWorld === 'hotels' ? '/assets/home/hotels-resorts-hero.jpg' : '/assets/home/experience-catalogue-yacht.jpg'}
                 alt={activeWorld === 'hotels' ? 'Luxury Suite' : 'Mediterranean Yacht'}
                 className="w-full h-full object-cover"
               />
