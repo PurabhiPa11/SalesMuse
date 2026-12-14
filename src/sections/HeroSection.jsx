@@ -52,13 +52,6 @@ export default function HeroSection({ onOpenDemo }) {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 space-y-5 md:space-y-8 pointer-events-auto"
           >
-            {/* Category Pill Tag */}
-            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-brand-cream/15 backdrop-blur-md border border-brand-travertine/30 text-brand-cream text-[10px] sm:text-xs font-semibold tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-brand-pink animate-ping shrink-0" />
-              <span>Spatial Sales Intelligence</span>
-              <span className="text-brand-travertine/60 hidden sm:inline">•</span>
-              <span className="text-brand-travertine hidden sm:inline">Mediterranean Edition</span>
-            </div>
 
             {/* Main Editorial Headline */}
             <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.04] text-brand-cream font-medium">

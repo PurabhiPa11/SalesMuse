@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { X, Sparkles, CheckCircle, ArrowRight, Mail, User, Globe } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { recordDemoRequest } from '../services/storageService';
 
 export default function DemoModal({ isOpen, onClose }) {
   const [submitted, setSubmitted] = useState(false);
@@ -25,16 +26,24 @@ export default function DemoModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    // Fire celebratory confetti
-    confetti({
-      particleCount: 80,
-      spread: 60,
-      origin: { y: 0.6 },
-      colors: ['#075B42', '#FFF1E3', '#F32683', '#DCC8AD']
-    });
-  };
+  e.preventDefault();
+
+  const savedRecord = recordDemoRequest(formData);
+
+  if (!savedRecord) {
+    alert('Unable to save your request. Please try again.');
+    return;
+  }
+
+  setSubmitted(true);
+
+  confetti({
+    particleCount: 80,
+    spread: 60,
+    origin: { y: 0.6 },
+    colors: ['#075B42', '#FFF1E3', '#F32683', '#DCC8AD']
+  });
+};
 
   const handleReset = () => {
     setSubmitted(false);

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, CheckCircle2, AlertCircle, ArrowRight, User, Building2, Mail, MessageSquare } from 'lucide-react';
 import { luxuryImages } from '../../data/mockData';
+import { recordContactEnquiry } from '../../services/storageService';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -28,19 +29,26 @@ export default function ContactPage() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    setErrors({});
-    // Prototype submission: saves locally in sessionStorage/memory rather than claiming live CRM delivery
-    setSubmittedRecord({
-      ...formData,
-      submittedAt: new Date().toLocaleTimeString(),
-    });
-  };
+  e.preventDefault();
+
+  const validationErrors = validate();
+
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
+  }
+
+  setErrors({});
+
+  const savedRecord = recordContactEnquiry(formData);
+
+  if (!savedRecord) {
+    alert('Unable to save your enquiry. Please try again.');
+    return;
+  }
+
+  setSubmittedRecord(savedRecord);
+};
 
   return (
     <div className="bg-brand-cream text-brand-forest min-h-screen">
